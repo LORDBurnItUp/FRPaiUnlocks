@@ -1,6 +1,6 @@
 /**
- * Antigravity - Main Entry Point
- * Backend API service with service connections
+ * SWAGCLAW - Main Entry Point
+ * Backend API service with specialized AI integrations
  */
 
 require('dotenv').config();
@@ -17,6 +17,7 @@ app.use(express.urlencoded({ extended: true }));
 const databaseService = require('./services/database');
 const apiService = require('./services/api');
 const authService = require('./services/auth');
+const discordService = require('./services/discord');
 
 // Health check endpoint
 app.get('/health', (req, res) => {
@@ -33,13 +34,13 @@ async function startServer() {
     await databaseService.connect();
     console.log('✓ Database connected');
 
-    // Initialize auth service
-    await authService.initialize();
-    console.log('✓ Auth service initialized');
+    // Initialize Discord service
+    await discordService.initialize();
+    console.log('✓ Discord service initializing');
 
     // Start Express server
     app.listen(PORT, () => {
-      console.log(`🚀 Server running on http://localhost:${PORT}`);
+      console.log(`🚀 SWAGCLAW running on http://localhost:${PORT}`);
     });
   } catch (error) {
     console.error('Failed to start server:', error);

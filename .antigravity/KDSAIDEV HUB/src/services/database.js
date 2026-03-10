@@ -14,7 +14,7 @@ const mongoose = require('mongoose');
 // Database configuration
 const DB_HOST = process.env.DB_HOST || 'localhost';
 const DB_PORT = process.env.DB_PORT || 27017;
-const DB_NAME = process.env.DB_NAME || 'antigravity';
+const DB_NAME = process.env.DB_NAME || 'swagclaw';
 const DB_USER = process.env.DB_USER;
 const DB_PASSWORD = process.env.DB_PASSWORD;
 
