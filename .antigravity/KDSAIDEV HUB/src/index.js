@@ -34,6 +34,10 @@ async function startServer() {
     await databaseService.connect();
     console.log('✓ Database connected');
 
+    // Initialize auth service
+    await authService.initialize();
+    console.log('✓ Auth service initialized');
+
     // Initialize Discord service
     await discordService.initialize();
     console.log('✓ Discord service initializing');
